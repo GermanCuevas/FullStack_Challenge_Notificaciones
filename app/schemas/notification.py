@@ -1,5 +1,6 @@
 from enum import Enum
 from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
 
 class ChannelEnum(str, Enum):
     EMAIL = "email"
@@ -17,6 +18,7 @@ class NotificationCreate(NotificationBase):
 class NotificationResponse(NotificationBase):
     model_config = ConfigDict(from_attributes=True)
     id: int
-    created_at: str
+    status: str
+    created_at: datetime
 
 

@@ -1,5 +1,6 @@
 #User pydantic schemas
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from datetime import datetime
 
 class UserBase(BaseModel):
     username: str = Field(min_length=1,max_length=50)
@@ -11,4 +12,4 @@ class UserCreate(UserBase):
 class UserResponse(UserBase):
     model_config = ConfigDict(from_attributes=True)
     id: int
-    created_at: str
+    created_at: datetime
