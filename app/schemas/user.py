@@ -4,7 +4,7 @@ from datetime import datetime
 
 class UserBase(BaseModel):
     username: str = Field(min_length=1,max_length=50)
-    email: EmailStr
+    email: EmailStr = Field(max_length=100)
     
 class UserCreate(UserBase):
     password: str = Field(min_length=8, max_length=50)
