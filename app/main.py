@@ -1,5 +1,12 @@
-from fastapi import FastAPI, status
-from app.schemas.notification import NotificationResponse, NotificationCreate
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Request, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.db import models
+from app.db.database import Base, engine, get_db
+from app.schemas.notification import NotificationCreate, NotificationResponse
 
 app = FastAPI()
 

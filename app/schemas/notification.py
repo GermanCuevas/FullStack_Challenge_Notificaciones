@@ -1,6 +1,8 @@
-from enum import Enum
-from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
+from enum import Enum
+
+from pydantic import BaseModel, ConfigDict, Field
+
 
 class ChannelEnum(str, Enum):
     EMAIL = "email"
@@ -19,6 +21,7 @@ class NotificationResponse(NotificationBase):
     model_config = ConfigDict(from_attributes=True)
     id: int
     status: str
+    user_id: int #Propiedad foranea de la tabla users
     created_at: datetime
 
 
